@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtualis — Готовые игры</title>
+  <link rel="stylesheet" href="games.css" />
+</head>
+<body>
+
+  <!-- Верхняя панель окна -->
+  <header class="window-bar">
+    <div class="win-left">
+      <img src="icons/logo-v.svg" alt="Virtualis" width="17" height="15" />
+      <span>Virtualis</span>
+    </div>
+    <div class="win-controls">
+      <span>—</span>
+      <span>▢</span>
+      <span>✕</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Левая боковая панель -->
+    <aside class="sidebar">
+      <div class="menu-caption">МЕНЮ</div>
+
+      <nav class="nav-menu">
+        <a class="nav-link"><img src="icons/nav-home.svg" alt="" /><span>Главная</span></a>
+        <a class="nav-link"><img src="icons/nav-chat.svg" alt="" /><span>Чат</span></a>
+        <a class="nav-link"><img src="icons/nav-users.svg" alt="" /><span>Подключения</span></a>
+        <a class="nav-link"><img src="icons/nav-bell.svg" alt="" /><span>Оповещения</span></a>
+        <a class="nav-link"><img src="icons/nav-widgets.svg" alt="" /><span>Виджеты</span></a>
+        <a class="nav-link"><img src="icons/nav-tts.svg" alt="" /><span>TTS Озвучка</span></a>
+        <a class="nav-link active"><img src="icons/nav-gamepad.svg" alt="" /><span>Игровой режим</span></a>
+        <a class="nav-link"><img src="icons/nav-folder.svg" alt="" /><span>Оповещения стрима</span></a>
+        <a class="nav-link"><img src="icons/nav-stats.svg" alt="" /><span>Статистика</span></a>
+        <a class="nav-link"><img src="icons/nav-settings.svg" alt="" /><span>Настройки</span></a>
+      </nav>
+
+      <div class="server-widget">
+        <div class="server-top">
+          <span class="dot-green-sm"></span>
+          <span>Статус сервера</span>
+        </div>
+        <div class="server-bottom">
+          <span class="server-online">Онлайн</span>
+          <div class="signal-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <main class="main-area">
+      <!-- Верхний баннер -->
+      <section class="top-banner">
+        <div class="banner-info">
+          <div class="banner-icon-box">
+            <img src="icons/nav-gamepad.svg" alt="" width="34" height="34" />
+          </div>
+          <div>
+            <h1>Игровой режим</h1>
+            <p>Настройте игровые режимы и автоматические киё события</p>
+          </div>
+        </div>
+        <div class="system-pill">
+          <span class="dot-green-glow"></span>
+          <span>Система оповещений</span>
+        </div>
+      </section>
+
+      <!-- Панель вкладок и поиска -->
+      <section class="filter-bar">
+        <div class="filter-tabs" id="gameTabs">
+          <button class="filter-tab active" data-tab="ready">
+            <img src="icons/cube-tab.svg" alt="" width="15" height="15" />
+            <span>Готовые игры</span>
+          </button>
+          <button class="filter-tab" data-tab="mine">
+            <img src="icons/nav-gamepad-muted.svg" alt="" width="15" height="15" />
+            <span>Мои режимы</span>
+          </button>
+          <button class="filter-tab" data-tab="all">
+            <img src="icons/nav-widgets.svg" alt="" width="15" height="15" />
+            <span>Все режимы</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <img src="icons/search.svg" alt="" width="15" height="15" />
+          <input type="text" id="gameSearch" placeholder="Поиск игры..." />
+        </div>
+      </section>
+
+      <!-- Основная рабочая сетка: каталог игр слева + настройка справа -->
+      <div class="workspace-grid">
+        <!-- Левая колонка: 8 карточек игр и пагинация -->
+        <div class="games-col">
+          <div class="games-grid" id="gamesGrid">
+
+            <!-- 1. Minecraft -->
+            <article class="game-card active" data-title="Minecraft" data-genre="Популярная игра" data-icon="icons/game-minecraft.svg" data-keys="Ctrl + M" data-delay="3 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-minecraft.svg" alt="Minecraft" class="game-cover" />
+              <div class="game-info">
+                <h3>Minecraft</h3>
+                <p>Популярная игра</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 2. CS2 -->
+            <article class="game-card" data-title="CS2" data-genre="Шутер" data-icon="icons/game-cs2.svg" data-keys="Alt + C" data-delay="2 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-cs2.svg" alt="CS2" class="game-cover" />
+              <div class="game-info">
+                <h3>CS2</h3>
+                <p>Шутер</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 3. Dota 2 -->
+            <article class="game-card" data-title="Dota 2" data-genre="МОБА" data-icon="icons/game-dota2.svg" data-keys="Ctrl + D" data-delay="5 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-dota2.svg" alt="Dota 2" class="game-cover" />
+              <div class="game-info">
+                <h3>Dota 2</h3>
+                <p>МОБА</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 4. GTA V -->
+            <article class="game-card" data-title="GTA V" data-genre="Открытый мир" data-icon="icons/game-gtav.svg" data-keys="Ctrl + G" data-delay="3 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-gtav.svg" alt="GTA V" class="game-cover" />
+              <div class="game-info">
+                <h3>GTA V</h3>
+                <p>Открытый мир</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 5. Valorant -->
+            <article class="game-card" data-title="Valorant" data-genre="Шутер" data-icon="icons/game-valorant.svg" data-keys="Alt + V" data-delay="2 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-valorant.svg" alt="Valorant" class="game-cover" />
+              <div class="game-info">
+                <h3>Valorant</h3>
+                <p>Шутер</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 6. Fortnite -->
+            <article class="game-card" data-title="Fortnite" data-genre="Королевская битва" data-icon="icons/game-fortnite.svg" data-keys="Ctrl + F" data-delay="4 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-fortnite.svg" alt="Fortnite" class="game-cover" />
+              <div class="game-info">
+                <h3>Fortnite</h3>
+                <p>Королевская битва</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 7. Among Us -->
+            <article class="game-card" data-title="Among Us" data-genre="Кооператив" data-icon="icons/game-amongus.svg" data-keys="Alt + A" data-delay="1 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-amongus.svg" alt="Among Us" class="game-cover" />
+              <div class="game-info">
+                <h3>Among Us</h3>
+                <p>Кооператив</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+            <!-- 8. Rust -->
+            <article class="game-card" data-title="Rust" data-genre="Выживание" data-icon="icons/game-rust.svg" data-keys="Ctrl + R" data-delay="5 сек.">
+              <button class="info-btn" title="О режиме"><img src="icons/info-circle.svg" alt="" width="15" height="15" /></button>
+              <img src="icons/game-rust.svg" alt="Rust" class="game-cover" />
+              <div class="game-info">
+                <h3>Rust</h3>
+                <p>Выживание</p>
+                <button class="btn-select"><span>Выбрать</span><img src="icons/play-white.svg" alt="" width="11" height="11" /></button>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Пагинация 1 / 2 -->
+          <div class="pagination-bar">
+            <button class="page-btn" id="prevPage">‹</button>
+            <span class="page-text" id="pageText">1 / 2</span>
+            <button class="page-btn" id="nextPage">›</button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: настройка выбранного игрового режима -->
+        <div class="editor-col">
+          <div class="editor-panel">
+            <!-- Шапка выбранной игры -->
+            <div class="editor-header">
+              <div class="editor-title-wrap">
+                <img id="edGameIcon" src="icons/game-minecraft.svg" alt="" class="editor-game-cover" />
+                <div>
+                  <h2 id="edGameTitle">Minecraft</h2>
+                  <p id="edGameSub">Готовый режим для игры Minecraft</p>
+                </div>
+              </div>
+              <label class="switch big"><input type="checkbox" id="gameActiveSwitch" checked><span class="slider"></span></label>
+            </div>
+
+            <!-- Событие активации -->
+            <div class="sub-box">
+              <div class="sub-head">
+                <img src="icons/bolt-red.svg" alt="" width="20" height="20" />
+                <div>
+                  <h4>Событие активации</h4>
+                  <span>Что должно произойти, чтобы режим активировался</span>
+                </div>
+              </div>
+
+              <div class="activation-row">
+                <select class="dark-select" id="triggerSelect">
+                  <option>Нажата клавиша</option>
+                  <option>Запуск процесса игры</option>
+                  <option>Получен донат от 500 ₽</option>
+                </select>
+
+                <div class="hotkey-display">
+                  <div class="hotkey-badges" id="edHotkeys">
+                    <kbd>Ctrl</kbd><span>+</span><kbd>M</kbd>
+                  </div>
+                  <button class="clear-keys-btn" id="clearKeysBtn" title="Очистить">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Задержка выполнения + Лимит срабатываний -->
+            <div class="two-col-boxes">
+              <div class="sub-box">
+                <div class="sub-head">
+                  <img src="icons/clock-red.svg" alt="" width="19" height="19" />
+                  <div>
+                    <h4>Задержка выполнения</h4>
+                    <span>Через сколько выполнить действие</span>
+                  </div>
+                </div>
+                <div class="stepper-input">
+                  <span id="edDelay">3 сек.</span>
+                  <div class="step-arrows">
+                    <button id="delayUp">⌃</button>
+                    <button id="delayDown">⌄</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-box">
+                <div class="sub-head">
+                  <img src="icons/target-red.svg" alt="" width="19" height="19" />
+                  <div>
+                    <h4>Лимит срабатываний</h4>
+                    <span>Сколько раз сработает режим</span>
+                  </div>
+                </div>
+                <div class="select-input">
+                  <img src="icons/infinity.svg" alt="" width="18" height="18" />
+                  <select id="limitSelect">
+                    <option>Без лимита</option>
+                    <option>1 раз за стрим</option>
+                    <option>3 раза за стрим</option>
+                    <option>5 раз за стрим</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Действие (4 карточки выбора) -->
+            <div class="sub-box">
+              <div class="sub-head">
+                <img src="icons/gear-red.svg" alt="" width="19" height="19" />
+                <div>
+                  <h4>Действие</h4>
+                  <span>Что выполнить при активации</span>
+                </div>
+              </div>
+
+              <div class="action-tiles" id="actionTiles">
+                <button class="act-tile active" data-label="Сообщение / Настройки эффекта" data-placeholder="Режим активирован! 🎮">
+                  <img src="icons/chat-dots-white.svg" alt="" width="20" height="20" />
+                  <span>Показать<br>сообщение</span>
+                </button>
+                <button class="act-tile" data-label="Звуковой файл оповещения" data-placeholder="minecraft_levelup.mp3">
+                  <img src="icons/music-note.svg" alt="" width="20" height="20" />
+                  <span>Проиграть<br>звук</span>
+                </button>
+                <button class="act-tile" data-label="Консольная команда или макрос" data-placeholder="/gamemode survival @p">
+                  <img src="icons/terminal-white.svg" alt="" width="20" height="20" />
+                  <span>Выполнить<br>команду</span>
+                </button>
+                <button class="act-tile" data-label="Название визуального эффекта" data-placeholder="Вспышка + Конфетти">
+                  <img src="icons/star-outline.svg" alt="" width="20" height="20" />
+                  <span>Показать<br>эффект</span>
+                </button>
+              </div>
+
+              <div class="msg-setting-block">
+                <label class="msg-caption" id="msgCaption">Сообщение / Настройки эффекта</label>
+                <div class="msg-row">
+                  <div class="msg-input-box">
+                    <input type="text" id="effectMsgInput" value="Режим активирован! 🎮" />
+                    <span class="emoji-btn" id="emojiBtn" title="Добавить эмодзи">😊</span>
+                  </div>
+                  <button class="btn-preview" id="previewBtn">
+                    <img src="icons/play-red.svg" alt="" width="14" height="14" />
+                    <span>Предпросмотр</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижние кнопки: Сбросить настройки + Сохранить -->
+          <div class="editor-footer">
+            <button class="btn-reset" id="resetBtn">
+              <img src="icons/reset.svg" alt="" width="16" height="16" />
+              <span>Сбросить настройки</span>
+            </button>
+            <button class="btn-save" id="saveBtn">
+              <img src="icons/check-white.svg" alt="" width="18" height="18" />
+              <span>Сохранить</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toastMsg">Настройки режима сохранены</div>
+
+  <script src="games.js"></script>
+</body>
+</html>

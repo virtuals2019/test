@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtualis — Подключение платформ</title>
+  <link rel="stylesheet" href="connections.css" />
+</head>
+<body>
+
+  <!-- Верхняя панель окна -->
+  <header class="window-bar">
+    <div class="win-left">
+      <img src="icons/logo-v.svg" alt="Virtualis" width="17" height="15" />
+      <span>Virtualis</span>
+    </div>
+    <div class="win-controls">
+      <span>—</span>
+      <span>▢</span>
+      <span>✕</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Левая боковая панель -->
+    <aside class="sidebar">
+      <div class="brand-hero">
+        <img src="icons/logo-v.svg" alt="Virtualis" class="hero-v-logo" width="66" height="58" />
+        <div class="hero-brand-title">Virtualis</div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link"><img src="icons/nav-home.svg" alt="" /><span>Главная</span></a>
+        <a class="nav-link"><img src="icons/nav-chat.svg" alt="" /><span>Чат</span></a>
+        <a class="nav-link active"><img src="icons/nav-link.svg" alt="" /><span>Подключения</span></a>
+        <a class="nav-link"><img src="icons/nav-bell.svg" alt="" /><span>Оповещения</span></a>
+        <a class="nav-link"><img src="icons/nav-layers.svg" alt="" /><span>Виджеты</span></a>
+        <a class="nav-link"><img src="icons/nav-tts.svg" alt="" /><span>TTS озвучка</span></a>
+        <a class="nav-link"><img src="icons/nav-gamepad.svg" alt="" /><span>Игровой режим</span></a>
+        <a class="nav-link"><img src="icons/nav-broadcast.svg" alt="" /><span>Оповещение стрима</span></a>
+        <a class="nav-link"><img src="icons/nav-stats.svg" alt="" /><span>Статистика</span></a>
+        <a class="nav-link"><img src="icons/nav-settings.svg" alt="" /><span>Настройки</span></a>
+      </nav>
+
+      <div class="server-widget">
+        <div class="server-top">
+          <span class="dot-red-sm"></span>
+          <span>Статус сервера</span>
+        </div>
+        <div class="server-bottom">
+          <span class="server-online">Онлайн</span>
+          <div class="signal-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <main class="main-area">
+      <!-- Шапка страницы -->
+      <section class="top-banner">
+        <div class="banner-info">
+          <div class="banner-icon-box">
+            <img src="icons/nav-link.svg" alt="" width="34" height="34" />
+          </div>
+          <div>
+            <h1>Подключение платформ</h1>
+            <p>Управляйте своими аккаунтами и подключайте платформы для чата</p>
+          </div>
+        </div>
+        <button class="btn-refresh" id="refreshBtn">
+          <img src="icons/refresh.svg" alt="" width="17" height="17" id="refreshIcon" />
+          <span>Обновить</span>
+        </button>
+      </section>
+
+      <!-- Панель сводки аккаунтов -->
+      <section class="summary-bar">
+        <div class="summary-item">
+          <img src="icons/users-group.svg" alt="" width="38" height="38" />
+          <div>
+            <div class="sum-label">Всего аккаунтов</div>
+            <div class="sum-val" id="totalAccounts">24</div>
+          </div>
+        </div>
+
+        <div class="sum-divider"></div>
+
+        <div class="summary-item">
+          <img src="icons/check-circle.svg" alt="" width="36" height="36" />
+          <div>
+            <div class="sum-label">Подключено</div>
+            <div class="sum-val" id="connectedAccounts">18</div>
+          </div>
+        </div>
+
+        <div class="sum-divider"></div>
+
+        <div class="summary-item">
+          <img src="icons/minus-circle.svg" alt="" width="36" height="36" />
+          <div>
+            <div class="sum-label">Не подключено</div>
+            <div class="sum-val" id="disconnectedAccounts">6</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Сетка 4 платформ -->
+      <section class="platforms-grid">
+        <!-- Twitch -->
+        <article class="plat-card card-twitch" data-platform="Twitch">
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <div class="plat-logo-box" style="background:#9146ff;">
+                <img src="icons/plat-twitch.svg" alt="Twitch" width="28" height="28" />
+              </div>
+              <div>
+                <div class="plat-name">Twitch</div>
+                <div class="plat-count">Аккаунты: <span class="acc-cnt">5</span> / 10</div>
+              </div>
+            </div>
+            <button class="btn-connect btn-twitch" data-platform="Twitch">
+              <img src="icons/nav-link.svg" alt="" width="16" height="16" />
+              <span>Подключить</span>
+            </button>
+          </div>
+
+          <div class="accounts-list">
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-girl1.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">Virtualis_TV</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online" title="Нажмите для переключения"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#260d14; border-color:#eb243e;">
+                  <img src="icons/logo-v.svg" alt="" width="16" height="14" />
+                </div>
+                <span class="acc-name">StreamerPro</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#1c2536;">
+                  <img src="icons/nav-gamepad.svg" alt="" width="16" height="16" />
+                </div>
+                <span class="acc-name">GameStream</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#241c11;">
+                  <img src="icons/avatar-crown.svg" alt="" width="16" height="16" />
+                </div>
+                <span class="acc-name">ProStreamer</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#221830;">
+                  <img src="icons/avatar-user.svg" alt="" width="16" height="16" />
+                </div>
+                <span class="acc-name">LiveMaster</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TikTok -->
+        <article class="plat-card card-tiktok" data-platform="TikTok">
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <div class="plat-logo-box" style="background:#0e0e12; border:1px solid #2b2a33;">
+                <img src="icons/plat-tiktok.svg" alt="TikTok" width="28" height="28" />
+              </div>
+              <div>
+                <div class="plat-name">TikTok</div>
+                <div class="plat-count">Аккаунты: <span class="acc-cnt">3</span> / 10</div>
+              </div>
+            </div>
+            <button class="btn-connect btn-red" data-platform="TikTok">
+              <img src="icons/nav-link.svg" alt="" width="16" height="16" />
+              <span>Подключить</span>
+            </button>
+          </div>
+
+          <div class="accounts-list">
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-girl2.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">tik_tok_user</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-guy1.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">danya_live</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-girl1.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">stream_tiktok</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- YouTube -->
+        <article class="plat-card card-youtube" data-platform="YouTube">
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <div class="plat-logo-box" style="background:#ff0000;">
+                <img src="icons/plat-youtube.svg" alt="YouTube" width="28" height="28" />
+              </div>
+              <div>
+                <div class="plat-name">YouTube</div>
+                <div class="plat-count">Аккаунты: <span class="acc-cnt">4</span> / 10</div>
+              </div>
+            </div>
+            <button class="btn-connect btn-red" data-platform="YouTube">
+              <img src="icons/nav-link.svg" alt="" width="16" height="16" />
+              <span>Подключить</span>
+            </button>
+          </div>
+
+          <div class="accounts-list">
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#dc2626;">
+                  <img src="icons/plat-youtube.svg" alt="" width="15" height="15" />
+                </div>
+                <span class="acc-name">Virtualis Stream</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-guy2.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">Gaming Channel</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#262430;">
+                  <img src="icons/avatar-user.svg" alt="" width="16" height="16" />
+                </div>
+                <span class="acc-name">Stream Live</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#1c1b22;">
+                  <img src="icons/plat-youtube.svg" alt="" width="15" height="15" />
+                </div>
+                <span class="acc-name">YouTube Pro</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kick -->
+        <article class="plat-card card-kick" data-platform="Kick">
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <div class="plat-logo-box" style="background:#53fc18;">
+                <img src="icons/plat-kick.svg" alt="Kick" width="26" height="26" />
+              </div>
+              <div>
+                <div class="plat-name">Kick</div>
+                <div class="plat-count">Аккаунты: <span class="acc-cnt">5</span> / 10</div>
+              </div>
+            </div>
+            <button class="btn-connect btn-kick" data-platform="Kick">
+              <img src="icons/nav-link-dark.svg" alt="" width="16" height="16" />
+              <span>Подключить</span>
+            </button>
+          </div>
+
+          <div class="accounts-list">
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#163812; border-color:#53fc18;">
+                  <span style="color:#53fc18; font-weight:800; font-size:13px;">K</span>
+                </div>
+                <span class="acc-name">KickStreamer</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#163812; border-color:#53fc18;">
+                  <span style="color:#53fc18; font-weight:800; font-size:13px;">K</span>
+                </div>
+                <span class="acc-name">Virtualis_Kick</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge online"><span class="st-dot"></span> Подключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-guy1.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">GameKick</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <img src="icons/avatar-guy2.svg" alt="" class="acc-avatar" />
+                <span class="acc-name">KickPro</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+
+            <div class="acc-row">
+              <div class="acc-left">
+                <div class="acc-avatar-box" style="background:#376b18;">
+                  <span style="color:#d9f99d; font-weight:700; font-size:9px;">604</span>
+                </div>
+                <span class="acc-name">LiveKick</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-badge offline"><span class="st-dot"></span> Отключён</span>
+                <button class="more-btn">•••</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="connections.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtualis — Игровой режим</title>
+  <link rel="stylesheet" href="game-mode.css" />
+</head>
+<body>
+
+  <!-- Верхняя панель окна -->
+  <header class="window-bar">
+    <div class="win-left">
+      <img src="icons/logo-v.svg" alt="Virtualis" width="17" height="15" />
+      <span>Virtualis</span>
+    </div>
+    <div class="win-controls">
+      <span>—</span>
+      <span>▢</span>
+      <span>✕</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Левое боковая панель -->
+    <aside class="sidebar">
+      <div class="menu-caption">МЕНЮ</div>
+
+      <nav class="nav-menu">
+        <a class="nav-link"><img src="icons/nav-home.svg" alt="" /><span>Главная</span></a>
+        <a class="nav-link"><img src="icons/nav-chat.svg" alt="" /><span>Чат</span></a>
+        <a class="nav-link"><img src="icons/nav-users.svg" alt="" /><span>Подключения</span></a>
+        <a class="nav-link"><img src="icons/nav-bell.svg" alt="" /><span>Оповещения</span></a>
+        <a class="nav-link"><img src="icons/nav-widgets.svg" alt="" /><span>Виджеты</span></a>
+        <a class="nav-link"><img src="icons/nav-tts.svg" alt="" /><span>TTS Озвучка</span></a>
+        <a class="nav-link active"><img src="icons/nav-gamepad.svg" alt="" /><span>Игровой режим</span></a>
+        <a class="nav-link"><img src="icons/nav-folder.svg" alt="" /><span>Оповещения стрима</span></a>
+        <a class="nav-link"><img src="icons/nav-stats.svg" alt="" /><span>Статистика</span></a>
+        <a class="nav-link"><img src="icons/nav-settings.svg" alt="" /><span>Настройки</span></a>
+      </nav>
+
+      <div class="server-widget">
+        <div class="server-top">
+          <span class="dot-green-sm"></span>
+          <span>Статус сервера</span>
+        </div>
+        <div class="server-bottom">
+          <span class="server-online">Онлайн</span>
+          <div class="signal-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <main class="main-area">
+      <!-- Верхний баннер -->
+      <section class="top-banner">
+        <div class="banner-info">
+          <div class="banner-icon-box">
+            <img src="icons/nav-gamepad.svg" alt="" width="34" height="34" />
+          </div>
+          <div>
+            <h1>Игровой режим</h1>
+            <p>Настройте игровые действия и автоматические события</p>
+          </div>
+        </div>
+        <div class="system-pill">
+          <span class="dot-green-glow"></span>
+          <span>Система оповещений</span>
+        </div>
+      </section>
+
+      <!-- Панель вкладок и поиска -->
+      <section class="filter-bar">
+        <div class="filter-tabs" id="actionTabs">
+          <button class="filter-tab active" data-filter="all">
+            <img src="icons/star-solid.svg" alt="" width="15" height="15" />
+            <span>Мои действия</span>
+          </button>
+          <button class="filter-tab" data-filter="popular">
+            <img src="icons/flame-tab.svg" alt="" width="15" height="15" />
+            <span>Популярные</span>
+          </button>
+          <button class="filter-tab" data-filter="all">
+            <img src="icons/nav-widgets.svg" alt="" width="15" height="15" />
+            <span>Все действия</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <img src="icons/search.svg" alt="" width="15" height="15" />
+          <input type="text" id="actionSearch" placeholder="Поиск действий..." />
+        </div>
+      </section>
+
+      <!-- Основная рабочая сетка: левый список и правый редактор -->
+      <div class="workspace-grid">
+        <!-- Левая колонка: список действий -->
+        <div class="actions-col">
+          <div class="actions-list" id="actionsList">
+
+            <!-- 1. Месть -->
+            <div class="action-card active" data-title="Месть" data-desc="Автоматически активирует режим мести при смерти в игре" data-icon="icons/swords-red.svg" data-keys="Ctrl + M" data-delay="30 сек." data-popular="true">
+              <div class="act-emblem">
+                <img src="icons/swords-red.svg" alt="" width="32" height="32" />
+              </div>
+              <div class="act-body">
+                <div class="act-top">
+                  <h3>Месть</h3>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="act-bottom">
+                  <p>При смерти персонажа активируется режим мести</p>
+                  <div class="act-meta">
+                    <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>M</kbd></div>
+                    <div class="delay-pill"><img src="icons/clock-white.svg" alt="" width="13" height="13" /><span>30 сек.</span><span class="dots">⋮</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Клатч -->
+            <div class="action-card" data-title="Клатч" data-desc="Автоматически включает режим клатча при последнем противнике" data-icon="icons/trophy-red.svg" data-keys="Alt + K" data-delay="1 мин." data-popular="true">
+              <div class="act-emblem">
+                <img src="icons/trophy-red.svg" alt="" width="32" height="32" />
+              </div>
+              <div class="act-body">
+                <div class="act-top">
+                  <h3>Клатч</h3>
+                  <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+                <div class="act-bottom">
+                  <p>Режим при последнем противнике</p>
+                  <div class="act-meta">
+                    <div class="key-combo"><kbd>Alt</kbd><span>+</span><kbd>K</kbd></div>
+                    <div class="delay-pill"><img src="icons/clock-white.svg" alt="" width="13" height="13" /><span>1 мин.</span><span class="dots">⋮</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Супер сила -->
+            <div class="action-card" data-title="Супер сила" data-desc="Включает усиление персонажа на ограниченное время" data-icon="icons/bolt-red.svg" data-keys="F" data-delay="15 сек." data-popular="true">
+              <div class="act-emblem">
+                <img src="icons/bolt-red.svg" alt="" width="32" height="32" />
+              </div>
+              <div class="act-body">
+                <div class="act-top">
+                  <h3>Супер сила</h3>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="act-bottom">
+                  <p>Включает усиление на время</p>
+                  <div class="act-meta">
+                    <div class="key-combo"><kbd>F</kbd></div>
+                    <div class="delay-pill"><img src="icons/clock-white.svg" alt="" width="13" height="13" /><span>15 сек.</span><span class="dots">⋮</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Защита -->
+            <div class="action-card" data-title="Защита" data-desc="Блокирует входящие действия в игре на выбранное время" data-icon="icons/shield-red.svg" data-keys="Ctrl + Z" data-delay="1 мин." data-popular="false">
+              <div class="act-emblem">
+                <img src="icons/shield-red.svg" alt="" width="32" height="32" />
+              </div>
+              <div class="act-body">
+                <div class="act-top">
+                  <h3>Защита</h3>
+                  <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+                <div class="act-bottom">
+                  <p>Блокирует действия в игре</p>
+                  <div class="act-meta">
+                    <div class="key-combo"><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd></div>
+                    <div class="delay-pill"><img src="icons/clock-white.svg" alt="" width="13" height="13" /><span>1 мин.</span><span class="dots">⋮</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Бонус -->
+            <div class="action-card" data-title="Бонус" data-desc="Дает дополнительный бонус и оповещение зрителям" data-icon="icons/gift-red.svg" data-keys="B" data-delay="1 мин." data-popular="false">
+              <div class="act-emblem">
+                <img src="icons/gift-red.svg" alt="" width="32" height="32" />
+              </div>
+              <div class="act-body">
+                <div class="act-top">
+                  <h3>Бонус</h3>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="act-bottom">
+                  <p>Дает дополнительный бонус</p>
+                  <div class="act-meta">
+                    <div class="key-combo"><kbd>B</kbd></div>
+                    <div class="delay-pill"><img src="icons/clock-white.svg" alt="" width="13" height="13" /><span>1 мин.</span><span class="dots">⋮</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="btn-create-action" id="createActionBtn">
+            <span class="plus-sign">+</span>
+            <span>Создать действие</span>
+          </button>
+        </div>
+
+        <!-- Правая колонка: редактор выбранного действия -->
+        <div class="editor-col">
+          <div class="editor-panel">
+            <!-- Шапка редактора -->
+            <div class="editor-header">
+              <div class="editor-title-wrap">
+                <div class="editor-emblem">
+                  <img id="edIcon" src="icons/swords-red.svg" alt="" width="38" height="38" />
+                </div>
+                <div>
+                  <h2 id="edTitle">Месть</h2>
+                  <p id="edDesc">Автоматически активирует режим мести при смерти в игре</p>
+                </div>
+              </div>
+              <label class="switch big"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+
+            <!-- Верхние настройки: Комбинация клавиш + Задержка и Лимит -->
+            <div class="editor-top-grid">
+              <!-- Комбинация клавиш + экранная клавиатура -->
+              <div class="sub-box">
+                <div class="sub-head">
+                  <img src="icons/gear-red.svg" alt="" width="18" height="18" />
+                  <div>
+                    <h4>Комбинация клавиш</h4>
+                    <span>Сочетание клавиш для активации</span>
+                  </div>
+                </div>
+
+                <div class="hotkey-display">
+                  <div class="hotkey-badges" id="edHotkeys">
+                    <kbd>Ctrl</kbd><span>+</span><kbd>M</kbd>
+                  </div>
+                  <button class="clear-keys-btn" id="clearKeysBtn" title="Очистить">✕</button>
+                </div>
+
+                <div class="mini-keyboard" id="miniKeyboard">
+                  <div class="kb-row">
+                    <button class="kb-key" data-key="Q">Q</button>
+                    <button class="kb-key" data-key="W">W</button>
+                    <button class="kb-key" data-key="E">E</button>
+                    <button class="kb-key" data-key="R">R</button>
+                    <button class="kb-key" data-key="T">T</button>
+                    <button class="kb-key" data-key="Y">Y</button>
+                    <button class="kb-key" data-key="U">U</button>
+                    <button class="kb-key" data-key="I">I</button>
+                    <button class="kb-key" data-key="O">O</button>
+                    <button class="kb-key" data-key="P">P</button>
+                  </div>
+                  <div class="kb-row">
+                    <button class="kb-key sm" data-key="Alt">A</button>
+                    <button class="kb-key" data-key="A">A</button>
+                    <button class="kb-key" data-key="S">S</button>
+                    <button class="kb-key" data-key="D">D</button>
+                    <button class="kb-key" data-key="F">F</button>
+                    <button class="kb-key" data-key="G">G</button>
+                    <button class="kb-key" data-key="H">H</button>
+                    <button class="kb-key" data-key="J">J</button>
+                    <button class="kb-key" data-key="K">K</button>
+                    <button class="kb-key" data-key="L">L</button>
+                  </div>
+                  <div class="kb-row">
+                    <button class="kb-key wide active-key" data-key="Ctrl">Ctrl</button>
+                    <button class="kb-key" data-key="Z">Z</button>
+                    <button class="kb-key" data-key="X">X</button>
+                    <button class="kb-key" data-key="C">C</button>
+                    <button class="kb-key" data-key="V">V</button>
+                    <button class="kb-key" data-key="B">B</button>
+                    <button class="kb-key" data-key="N">N</button>
+                    <button class="kb-key active-key" data-key="M">M</button>
+                    <button class="kb-key wide" data-key="Enter">↵</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Задержка и лимит -->
+              <div class="right-stack">
+                <div class="sub-box">
+                  <div class="sub-head">
+                    <img src="icons/clock-red.svg" alt="" width="18" height="18" />
+                    <div>
+                      <h4>Задержка перед действием</h4>
+                      <span>Через сколько выполнить действие</span>
+                    </div>
+                  </div>
+                  <div class="stepper-input">
+                    <img src="icons/clock-white.svg" alt="" width="16" height="16" />
+                    <span id="edDelay">30 сек.</span>
+                    <div class="step-arrows">
+                      <button id="delayUp">⌃</button>
+                      <button id="delayDown">⌄</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-box">
+                  <div class="sub-head">
+                    <img src="icons/target-red.svg" alt="" width="18" height="18" />
+                    <div>
+                      <h4>Лимит срабатываний</h4>
+                      <span>Сколько раз сработает действие</span>
+                    </div>
+                  </div>
+                  <div class="select-input">
+                    <img src="icons/infinity.svg" alt="" width="18" height="18" />
+                    <select>
+                      <option>Без лимита</option>
+                      <option>1 раз за стрим</option>
+                      <option>3 раза за стрим</option>
+                      <option>5 раз за стрим</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Нижние настройки: Условия срабатывания + Действие -->
+            <div class="editor-bottom-grid">
+              <!-- Условия срабатывания -->
+              <div class="sub-box">
+                <div class="sub-head">
+                  <img src="icons/clock-red.svg" alt="" width="18" height="18" />
+                  <div>
+                    <h4>Условия срабатывания</h4>
+                    <span>Когда активировать действие</span>
+                  </div>
+                </div>
+
+                <div class="cond-list">
+                  <div class="cond-row">
+                    <div class="cond-left"><img src="icons/cond-death.svg" alt="" width="17" height="17" /><span>При смерти персонажа</span></div>
+                    <label class="switch sm"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                  <div class="cond-row">
+                    <div class="cond-left"><img src="icons/swords-red.svg" alt="" width="17" height="17" /><span>При падении в игре</span></div>
+                    <label class="switch sm"><input type="checkbox"><span class="slider"></span></label>
+                  </div>
+                  <div class="cond-row">
+                    <div class="cond-left"><img src="icons/cond-damage.svg" alt="" width="17" height="17" /><span>При получении урона</span></div>
+                    <label class="switch sm"><input type="checkbox"><span class="slider"></span></label>
+                  </div>
+                  <div class="cond-row">
+                    <div class="cond-left"><img src="icons/cond-key.svg" alt="" width="17" height="17" /><span>При нажатии на кнопку</span></div>
+                    <label class="switch sm"><input type="checkbox"><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Действие -->
+              <div class="sub-box">
+                <div class="sub-head">
+                  <img src="icons/play-red.svg" alt="" width="18" height="18" />
+                  <div>
+                    <h4>Действие</h4>
+                    <span>Что выполнить</span>
+                  </div>
+                </div>
+
+                <div class="select-input">
+                  <img src="icons/play-red.svg" alt="" width="15" height="15" />
+                  <select>
+                    <option>Проиграть звук</option>
+                    <option>Показать эффект на экране</option>
+                    <option>Отправить сообщение в чат</option>
+                  </select>
+                </div>
+
+                <div class="sound-picker">
+                  <img src="icons/music-note.svg" alt="" width="16" height="16" />
+                  <input type="text" placeholder="Выбрать звук..." />
+                  <img src="icons/headphones.svg" alt="" width="16" height="16" />
+                </div>
+
+                <div class="effect-row">
+                  <span>Показать эффект</span>
+                  <select class="mini-select">
+                    <option>Вспышка</option>
+                    <option>Тряска экрана</option>
+                    <option>Красный пульс</option>
+                  </select>
+                </div>
+
+                <div class="notify-row">
+                  <label class="check-wrap">
+                    <input type="checkbox" checked />
+                    <span>Уведомить в чате</span>
+                  </label>
+                  <input type="text" class="chat-msg-input" value="Месть активирована! 🔥" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижняя панель: Предпросмотр + Сохранить -->
+          <div class="editor-footer">
+            <div class="preview-card" id="previewBtn">
+              <img src="icons/eye-white.svg" alt="" width="24" height="24" />
+              <div>
+                <h4>Предпросмотр</h4>
+                <span>Посмотреть как это будет выглядеть</span>
+              </div>
+            </div>
+
+            <button class="btn-save" id="saveBtn">
+              <img src="icons/check-white.svg" alt="" width="18" height="18" />
+              <span>Сохранить</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toastMsg">Настройки действия сохранены</div>
+
+  <script src="game-mode.js"></script>
+</body>
+</html>

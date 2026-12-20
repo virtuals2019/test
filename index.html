@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtualis — Главная</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Левое боковое меню -->
+  <aside class="sidebar">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <img src="icons/logo-v.svg" alt="Virtualis" width="32" height="32" />
+      </div>
+      <span class="logo-text">Virtualis</span>
+    </div>
+
+    <nav class="nav-list">
+      <a class="nav-item active"><img src="icons/nav-home.svg" alt="" /><span>Главная</span></a>
+      <a class="nav-item"><img src="icons/nav-chat.svg" alt="" /><span>Чат</span></a>
+      <a class="nav-item"><img src="icons/nav-connections.svg" alt="" /><span>Подключения</span></a>
+      <a class="nav-item"><img src="icons/nav-bell.svg" alt="" /><span>Оповещения</span></a>
+      <a class="nav-item"><img src="icons/nav-widgets.svg" alt="" /><span>Виджеты</span></a>
+      <a class="nav-item"><img src="icons/nav-tts.svg" alt="" /><span>TTS озвучка</span></a>
+      <a class="nav-item"><img src="icons/nav-gamepad.svg" alt="" /><span>Игровой режим</span></a>
+      <a class="nav-item"><img src="icons/nav-stream-alert.svg" alt="" /><span>Оповещение стрима</span></a>
+      <a class="nav-item"><img src="icons/nav-stats.svg" alt="" /><span>Статистика</span></a>
+      <a class="nav-item"><img src="icons/nav-settings.svg" alt="" /><span>Настройки</span></a>
+    </nav>
+
+    <div class="promo-banner">
+      <div class="promo-crown">
+        <img src="icons/crown-red.svg" alt="" width="28" height="28" />
+      </div>
+      <div class="promo-title">Virtualis</div>
+      <div class="promo-sub">Твоя трансляция<br>на новом уровне</div>
+    </div>
+
+    <div class="version-text">v1.0.0</div>
+
+    <div class="status-ready">
+      <span class="dot-green"></span>
+      <span>Готов к работе</span>
+    </div>
+  </aside>
+
+  <!-- Основная рабочая область -->
+  <main class="main-area">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="stream-status">
+        <span class="dot-red" id="streamDot"></span>
+        <span id="streamStatusText">Трансляция не запущена</span>
+      </div>
+      <div class="topbar-right">
+        <div class="top-icons">
+          <button class="icon-btn" title="Уведомления">
+            <img src="icons/nav-bell.svg" alt="" width="16" height="16" />
+          </button>
+          <button class="icon-btn" title="Статистика">
+            <img src="icons/nav-stats.svg" alt="" width="16" height="16" />
+          </button>
+          <button class="icon-btn" title="Профиль">
+            <img src="icons/users-purple.svg" alt="" width="16" height="16" />
+          </button>
+        </div>
+        <div class="win-controls">
+          <span>—</span>
+          <span>▢</span>
+          <span>✕</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ряд 1: Платформы и запуск стрима -->
+    <section class="platforms-row">
+      <div class="platform-card">
+        <div class="platform-left">
+          <div class="plat-icon" style="background:#9146ff;">
+            <img src="icons/plat-twitch.svg" alt="Twitch" width="24" height="24" />
+          </div>
+          <div>
+            <div class="plat-name">Twitch</div>
+            <div class="plat-online"><span class="dot-green"></span> Онлайн</div>
+            <div class="plat-viewers">Зрителей: <span>1 248</span></div>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-left">
+          <div class="plat-icon" style="background:#ff0000;">
+            <img src="icons/plat-youtube.svg" alt="YouTube" width="24" height="24" />
+          </div>
+          <div>
+            <div class="plat-name">YouTube</div>
+            <div class="plat-online"><span class="dot-green"></span> Онлайн</div>
+            <div class="plat-viewers">Зрителей: <span>892</span></div>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-left">
+          <div class="plat-icon" style="background:#111115; border:1px solid #2c2b33;">
+            <img src="icons/plat-tiktok.svg" alt="TikTok" width="24" height="24" />
+          </div>
+          <div>
+            <div class="plat-name">TikTok</div>
+            <div class="plat-online"><span class="dot-green"></span> Онлайн</div>
+            <div class="plat-viewers">Зрителей: <span>3.1K</span></div>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-left">
+          <div class="plat-icon" style="background:#53fc18;">
+            <img src="icons/plat-kick.svg" alt="Kick" width="22" height="22" />
+          </div>
+          <div>
+            <div class="plat-name">Kick</div>
+            <div class="plat-online"><span class="dot-green"></span> Онлайн</div>
+            <div class="plat-viewers">Зрителей: <span>720</span></div>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+
+      <div class="stream-actions">
+        <button class="btn-start" id="startStreamBtn">
+          <span class="live-ring">((•))</span>
+          <span>Начать стрим</span>
+        </button>
+        <button class="btn-settings">
+          <img src="icons/nav-settings.svg" alt="" width="15" height="15" />
+          <span>Настройки эфира</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Ряд 2: Статистика и Игровой чат -->
+    <section class="middle-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-stats.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Статистика трансляции</span>
+          </div>
+          <select class="select-pill">
+            <option>Сегодня</option>
+            <option>За неделю</option>
+            <option>За месяц</option>
+          </select>
+        </div>
+
+        <div class="stats-cards">
+          <div class="stat-box">
+            <div class="stat-label"><img src="icons/eye-blue.svg" alt="" width="15" height="15" /> Всего зрителей</div>
+            <div class="stat-val">6 251</div>
+            <div class="stat-growth">↑ +12%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><img src="icons/heart-pink.svg" alt="" width="15" height="15" /> Лайки</div>
+            <div class="stat-val">12.8K</div>
+            <div class="stat-growth">↑ +18%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><img src="icons/star-gold.svg" alt="" width="15" height="15" /> Подписчики</div>
+            <div class="stat-val">892</div>
+            <div class="stat-growth">↑ +9%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><img src="icons/diamond-purple.svg" alt="" width="15" height="15" /> Подарки</div>
+            <div class="stat-val">4.7K</div>
+            <div class="stat-growth">↑ +22%</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg class="chart-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="redArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eb243e" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#eb243e" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="25" y1="15" x2="495" y2="15"/>
+              <line x1="25" y1="45" x2="495" y2="45"/>
+              <line x1="25" y1="75" x2="495" y2="75"/>
+              <line x1="25" y1="105" x2="495" y2="105"/>
+            </g>
+            <g fill="#9ca3af" font-size="10">
+              <text x="5" y="18">6K</text>
+              <text x="5" y="48">4K</text>
+              <text x="5" y="78">2K</text>
+              <text x="8" y="108">0</text>
+            </g>
+            <path d="M 30 68 Q 70 58, 105 68 T 180 42 T 255 48 T 330 28 T 405 32 T 490 12 L 490 105 L 30 105 Z" fill="url(#redArea)"/>
+            <path d="M 30 68 Q 70 58, 105 68 T 180 42 T 255 48 T 330 28 T 405 32 T 490 12" fill="none" stroke="#eb243e" stroke-width="2.5"/>
+            <g fill="#ff4d65" stroke="#fff" stroke-width="1.2">
+              <circle cx="30" cy="68" r="2.8"/>
+              <circle cx="105" cy="68" r="2.8"/>
+              <circle cx="180" cy="42" r="2.8"/>
+              <circle cx="255" cy="48" r="2.8"/>
+              <circle cx="330" cy="28" r="2.8"/>
+              <circle cx="405" cy="32" r="2.8"/>
+              <circle cx="490" cy="12" r="2.8"/>
+            </g>
+          </svg>
+          <div class="chart-times">
+            <span>14:00</span>
+            <span>15:00</span>
+            <span>16:00</span>
+            <span>17:00</span>
+            <span>18:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игровой чат -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-chat.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Игровой чат</span>
+          </div>
+          <div class="chat-controls">
+            <span class="chat-online"><span class="dot-green"></span> Онлайн: 2 482</span>
+            <button class="tab-btn active" data-filter="all">Все</button>
+            <button class="tab-btn" data-filter="twitch">Twitch</button>
+            <button class="tab-btn" data-filter="youtube">YouTube</button>
+            <button class="tab-btn" data-filter="tiktok">TikTok</button>
+            <button class="tab-btn" data-filter="kick">Kick</button>
+            <button class="tab-btn icon-only" id="clearChatBtn" title="Очистить чат">
+              <img src="icons/trash.svg" alt="Очистить" width="13" height="13" />
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg" data-plat="twitch">
+            <div class="msg-left">
+              <div class="avatar">SF</div>
+              <div class="plat-mini" style="background:#9146ff;"><img src="icons/plat-twitch.svg" alt="" width="11" height="11" /></div>
+              <div>
+                <div class="msg-author">ShadowFox</div>
+                <div class="msg-text">Отличный стрим! 🔥</div>
+              </div>
+            </div>
+            <span class="msg-time">18:24</span>
+          </div>
+
+          <div class="chat-msg" data-plat="youtube">
+            <div class="msg-left">
+              <div class="avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b);">AF</div>
+              <div class="plat-mini" style="background:#ff0000;"><img src="icons/plat-youtube.svg" alt="" width="11" height="11" /></div>
+              <div>
+                <div class="msg-author">AnimeFan</div>
+                <div class="msg-text">Круто!</div>
+              </div>
+            </div>
+            <span class="msg-time">18:24</span>
+          </div>
+
+          <div class="chat-msg" data-plat="tiktok">
+            <div class="msg-left">
+              <div class="avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">DP</div>
+              <div class="plat-mini" style="background:#111;"><img src="icons/plat-tiktok.svg" alt="" width="11" height="11" /></div>
+              <div>
+                <div class="msg-author">DaniilPlay</div>
+                <div class="msg-text">Поддержка! ❤️</div>
+              </div>
+            </div>
+            <span class="msg-time">18:25</span>
+          </div>
+
+          <div class="chat-msg" data-plat="kick">
+            <div class="msg-left">
+              <div class="avatar" style="background:linear-gradient(135deg,#10b981,#059669);">GM</div>
+              <div class="plat-mini" style="background:#53fc18;"><img src="icons/plat-kick.svg" alt="" width="10" height="10" /></div>
+              <div>
+                <div class="msg-author">GameMaster</div>
+                <div class="msg-text">Легенда! 👑</div>
+              </div>
+            </div>
+            <span class="msg-time">18:25</span>
+          </div>
+
+          <div class="chat-msg" data-plat="twitch">
+            <div class="msg-left">
+              <div class="avatar" style="background:linear-gradient(135deg,#a855f7,#ec4899);">LS</div>
+              <div class="plat-mini" style="background:#9146ff;"><img src="icons/plat-twitch.svg" alt="" width="11" height="11" /></div>
+              <div>
+                <div class="msg-author">Lena_Stream</div>
+                <div class="msg-text">Спасибо за контент! 💜</div>
+              </div>
+            </div>
+            <span class="msg-time">18:25</span>
+          </div>
+        </div>
+
+        <div class="chat-input-wrap">
+          <span class="emoji-trigger">😊</span>
+          <input type="text" id="chatInput" placeholder="Написать сообщение..." />
+          <button class="btn-send" id="sendMsgBtn" title="Отправить">
+            <img src="icons/send.svg" alt="Отправить" width="14" height="14" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ряд 3: Оповещения, TTS озвучка, Виджеты -->
+    <section class="row-three">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-bell.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Оповещения</span>
+          </div>
+          <div class="toggle-group">
+            <span>Включены</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="alert-tiles">
+          <div class="tile-btn" data-alert="Новая подписка от Тест-зрителя"><img src="icons/star-gold.svg" alt="" width="20" height="20" /><span>Подписка</span></div>
+          <div class="tile-btn" data-alert="Донат 1 000 RUB от Тест-донатера"><img src="icons/diamond-gold.svg" alt="" width="20" height="20" /><span>Донат</span></div>
+          <div class="tile-btn" data-alert="Подарок «Корона» от Тест-зрителя"><img src="icons/gift-pink.svg" alt="" width="20" height="20" /><span>Подарок</span></div>
+          <div class="tile-btn" data-alert="Новый лайк от Тест-зрителя"><img src="icons/heart-outline-red.svg" alt="" width="20" height="20" /><span>Лайк</span></div>
+          <div class="tile-btn" data-alert="Присоединился новый зритель"><img src="icons/user-plus-blue.svg" alt="" width="20" height="20" /><span>Новый<br>зритель</span></div>
+          <div class="tile-btn" data-alert="Репост стрима от Тест-зрителя"><img src="icons/repost-red.svg" alt="" width="20" height="20" /><span>Репост</span></div>
+        </div>
+
+        <div class="alert-history" id="alertHistory">
+          <div class="history-row">
+            <div class="history-left">
+              <span class="plat-mini" style="background:#9146ff;"><img src="icons/plat-twitch.svg" alt="" width="11" height="11" /></span>
+              <span>Новая подписка от ShadowFox</span>
+            </div>
+            <span class="history-time">2 мин. назад</span>
+          </div>
+          <div class="history-row">
+            <div class="history-left">
+              <span class="plat-mini" style="background:#ff0000;"><img src="icons/plat-youtube.svg" alt="" width="11" height="11" /></span>
+              <span>Донат 500 RUB от GameMaster</span>
+            </div>
+            <span class="history-time">3 мин. назад</span>
+          </div>
+          <div class="history-row">
+            <div class="history-left">
+              <span class="plat-mini" style="background:#111;"><img src="icons/plat-tiktok.svg" alt="" width="11" height="11" /></span>
+              <span>Подарок «Розовый кролик» x1 от DaniilPlay</span>
+            </div>
+            <span class="history-time">4 мин. назад</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TTS озвучка -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-tts.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>TTS озвучка</span>
+          </div>
+          <div class="toggle-group">
+            <span>Включена</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="tts-row">
+          <select class="tts-select">
+            <option>Голос: ru-RU-DmitryNeural</option>
+            <option>Голос: ru-RU-SvetlanaNeural</option>
+          </select>
+          <button class="btn-play" id="testTtsBtn" title="Прослушать голос">
+            <img src="icons/send.svg" alt="" width="14" height="14" style="transform: rotate(45deg);" />
+          </button>
+        </div>
+
+        <div class="tts-subtitle">Озвучивать события:</div>
+        <div class="checkbox-list">
+          <label class="checkbox-item"><input type="checkbox" checked> Новые подписчики</label>
+          <label class="checkbox-item"><input type="checkbox" checked> Донаты и подарки</label>
+          <label class="checkbox-item"><input type="checkbox" checked> Лайки и репосты</label>
+          <label class="checkbox-item"><input type="checkbox" checked> Сообщения в чате</label>
+        </div>
+      </div>
+
+      <!-- Виджеты -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-widgets.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Виджеты</span>
+          </div>
+        </div>
+        <div class="widgets-grid">
+          <div class="tile-btn"><img src="icons/clock.svg" alt="" width="20" height="20" /><span>Таймер</span></div>
+          <div class="tile-btn"><img src="icons/nav-stats.svg" alt="" width="20" height="20" /><span>Полоса цели</span></div>
+          <div class="tile-btn"><img src="icons/users-purple.svg" alt="" width="20" height="20" /><span>Счётчик</span></div>
+          <div class="tile-btn"><img src="icons/trophy.svg" alt="" width="20" height="20" /><span>Спор</span></div>
+          <div class="tile-btn"><img src="icons/crown-gold.svg" alt="" width="20" height="20" /><span>Топ донатов</span></div>
+          <div class="tile-btn"><img src="icons/star-gold.svg" alt="" width="20" height="20" /><span>Топ зрителей</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ряд 4: Сцены, Цели, Быстрые действия -->
+    <section class="row-four">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-widgets.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Сцены и оверлеи</span>
+          </div>
+        </div>
+        <div class="scenes-grid" id="scenesGrid">
+          <div class="scene-card active">
+            <div class="scene-thumb">
+              <span class="badge-active">Активна</span>
+              <img src="icons/logo-v.svg" alt="" width="34" height="34" />
+            </div>
+            <div class="scene-name">Основная сцена</div>
+          </div>
+
+          <div class="scene-card">
+            <div class="scene-thumb" style="background:radial-gradient(circle, #4a151f, #0f0e13);">
+              <img src="icons/nav-gamepad.svg" alt="" width="30" height="30" />
+            </div>
+            <div class="scene-name">Интермиссия</div>
+          </div>
+
+          <div class="scene-card">
+            <div class="scene-thumb">
+              <img src="icons/logo-v.svg" alt="" width="28" height="28" style="opacity:0.8;" />
+            </div>
+            <div class="scene-name">Конец стрима</div>
+          </div>
+
+          <div class="scene-add" id="addSceneBtn">
+            <span class="add-plus">+</span>
+            <span>Добавить сцену</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Цели и сборы -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <img src="icons/nav-stream-alert.svg" alt="" class="red-filter" width="17" height="17" />
+            <span>Цели и сборы</span>
+          </div>
+          <span class="edit-link">Редактировать ›</span>
+        </div>
+
+        <div class="goals-list">
+          <div class="goal-item">
+            <div class="goal-icon"><img src="icons/crown-gold.svg" alt="" width="20" height="20" /></div>
+            <div class="goal-info">
+              <div class="goal-top">
+                <span>Цель по подписчикам</span>
+                <span class="goal-nums"><span>892</span> / 1 000</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 89%;"></div>
+              </div>
+            </div>
+            <div class="goal-pct">89%</div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-icon"><img src="icons/camera-purple.svg" alt="" width="20" height="20" /></div>
+            <div class="goal-info">
+              <div class="goal-top">
+                <span>На новую камеру</span>
+                <span class="goal-nums"><span>12 750</span> / 50 000 RUB</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 26%;"></div>
+              </div>
+            </div>
+            <div class="goal-pct">26%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрые действия -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span style="color:#eb243e;">⚡</span>
+            <span>Быстрые действия</span>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-btn" id="quickSaveBtn"><img src="icons/save.svg" alt="" width="22" height="22" /><span>Сохранить<br>сцену</span></div>
+          <div class="quick-btn" id="quickTimerBtn"><img src="icons/clock.svg" alt="" width="22" height="22" /><span>Запустить<br>таймер</span></div>
+          <div class="quick-btn" id="quickAlertBtn"><img src="icons/play-red.svg" alt="" width="22" height="22" /><span>Тест<br>оповещения</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

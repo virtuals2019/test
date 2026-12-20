@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtualis — Виджеты</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+
+  <!-- Верхняя панель окна -->
+  <header class="window-bar">
+    <div class="win-left">
+      <img src="icons/logo-v.svg" alt="Virtualis" width="17" height="15" />
+      <span>Virtualis</span>
+    </div>
+    <div class="win-controls">
+      <span>—</span>
+      <span>▢</span>
+      <span>✕</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Левая боковая панель -->
+    <aside class="sidebar">
+      <div class="menu-caption">МЕНЮ</div>
+
+      <nav class="nav-menu">
+        <a class="nav-link"><img src="icons/nav-home.svg" alt="" /><span>Главная</span></a>
+        <a class="nav-link"><img src="icons/nav-chat.svg" alt="" /><span>Чат</span></a>
+        <a class="nav-link"><img src="icons/nav-users.svg" alt="" /><span>Подключения</span></a>
+        <a class="nav-link"><img src="icons/nav-bell.svg" alt="" /><span>Оповещения</span></a>
+        <a class="nav-link active"><img src="icons/nav-widgets.svg" alt="" /><span>Виджеты</span></a>
+        <a class="nav-link"><img src="icons/nav-tts.svg" alt="" /><span>TTS Озвучка</span></a>
+        <a class="nav-link"><img src="icons/nav-gamepad.svg" alt="" /><span>Игровой режим</span></a>
+        <a class="nav-link"><img src="icons/nav-folder.svg" alt="" /><span>Оповещения стрима</span></a>
+        <a class="nav-link"><img src="icons/nav-stats.svg" alt="" /><span>Статистика</span></a>
+        <a class="nav-link"><img src="icons/nav-settings.svg" alt="" /><span>Настройки</span></a>
+      </nav>
+
+      <div class="server-widget">
+        <div class="server-top">
+          <span class="dot-green-sm"></span>
+          <span>Статус сервера</span>
+        </div>
+        <div class="server-bottom">
+          <span class="server-online">Онлайн</span>
+          <div class="signal-bars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <main class="main-area">
+      <!-- Верхний баннер -->
+      <section class="top-banner">
+        <div class="banner-info">
+          <div class="banner-icon-box">
+            <img src="icons/puzzle.svg" alt="" width="34" height="34" />
+          </div>
+          <div>
+            <h1>Виджеты</h1>
+            <p>Добавляйте и настраивайте виджеты для вашего стрима</p>
+          </div>
+        </div>
+        <div class="system-pill">
+          <span class="dot-green-glow"></span>
+          <span>Система оповещений</span>
+        </div>
+      </section>
+
+      <!-- Панель вкладок и поиска -->
+      <section class="filter-bar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-cat="all">
+            <img src="icons/star-solid.svg" alt="" width="15" height="15" />
+            <span>Мои виджеты</span>
+          </button>
+          <button class="filter-tab" data-cat="all">
+            <img src="icons/nav-widgets.svg" alt="" width="15" height="15" />
+            <span>Все виджеты</span>
+          </button>
+          <button class="filter-tab" data-cat="stats">
+            <img src="icons/tab-stats.svg" alt="" width="15" height="15" />
+            <span>Статистика</span>
+          </button>
+          <button class="filter-tab" data-cat="activity">
+            <img src="icons/tab-activity.svg" alt="" width="15" height="15" />
+            <span>Активность</span>
+          </button>
+          <button class="filter-tab" data-cat="interactive">
+            <img src="icons/info-circle.svg" alt="" width="15" height="15" />
+            <span>Интерактив</span>
+          </button>
+          <button class="filter-tab" data-cat="other">
+            <img src="icons/tab-other.svg" alt="" width="15" height="15" />
+            <span>Другое</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <img src="icons/search.svg" alt="" width="15" height="15" />
+          <input type="text" id="widgetSearch" placeholder="Поиск виджетов..." />
+        </div>
+      </section>
+
+      <!-- Сетка 9 виджетов -->
+      <section class="widgets-grid" id="widgetsGrid">
+
+        <!-- 1. Топ донатов -->
+        <article class="w-card" data-cat="stats" data-title="Топ донатов">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/crown-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Топ донатов</h3>
+                <p>Отображение топ донатеров стрима</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview split">
+            <div class="neon-emblem">
+              <img src="icons/crown-red.svg" alt="" width="34" height="34" />
+            </div>
+            <div class="rank-list">
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-1.svg" alt="" width="16" height="16" /><span>DarkFox</span></div>
+                <span class="rank-val">12 450 ₽</span>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-2.svg" alt="" width="16" height="16" /><span>AnimeGirl</span></div>
+                <span class="rank-val">8 320 ₽</span>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-3.svg" alt="" width="16" height="16" /><span>GameMaster</span></div>
+                <span class="rank-val">5 120 ₽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Топ донатов"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Топ подписчиков -->
+        <article class="w-card" data-cat="stats" data-title="Топ подписчиков">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/heart-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Топ подписчиков</h3>
+                <p>Топ подписчиков на вашем канале</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview split">
+            <div class="neon-emblem">
+              <img src="icons/heart-red.svg" alt="" width="34" height="34" />
+            </div>
+            <div class="rank-list">
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-1.svg" alt="" width="16" height="16" /><span>DarkFox</span></div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-2.svg" alt="" width="16" height="16" /><span>AnimeGirl</span></div>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/heart-solid-pink.svg" alt="" width="16" height="16" /><span>GameMaster</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Топ подписчиков"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Топ лайков -->
+        <article class="w-card" data-cat="activity" data-title="Топ лайков">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/flame-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Топ лайков</h3>
+                <p>То лайков на стриме</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview split">
+            <div class="neon-emblem">
+              <img src="icons/thumb-up-red.svg" alt="" width="34" height="34" />
+            </div>
+            <div class="rank-list">
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-1.svg" alt="" width="16" height="16" /><span>DarkFox</span></div>
+                <span class="rank-val">12.4K</span>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-2.svg" alt="" width="16" height="16" /><span>AnimeGirl</span></div>
+                <span class="rank-val">8.3K</span>
+              </div>
+              <div class="rank-row">
+                <div class="rank-left"><img src="icons/medal-3.svg" alt="" width="16" height="16" /><span>GameMaster</span></div>
+                <span class="rank-val">4.7K</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Топ лайков"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Топ целей -->
+        <article class="w-card" data-cat="interactive" data-title="Топ целей">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/target-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Топ целей</h3>
+                <p>Текущие цели и прогресс</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview split">
+            <div class="neon-emblem">
+              <img src="icons/target-red.svg" alt="" width="34" height="34" />
+            </div>
+            <div class="goal-box">
+              <div class="goal-top">
+                <span>На новую веб-камеру</span>
+                <span class="goal-pct">75%</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" style="width: 75%;"></div></div>
+              <div class="goal-sub">37 500 / 50 000 ₽</div>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Топ целей"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Последние события -->
+        <article class="w-card" data-cat="activity" data-title="Последние события">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/chat-dots-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Последние события</h3>
+                <p>Последние события стрима</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview events-list">
+            <div class="event-row">
+              <div class="event-left">
+                <img src="icons/heart-solid-pink.svg" alt="" width="16" height="16" />
+                <span>Подписался <strong>DarkFox</strong></span>
+              </div>
+              <span class="event-time">1 мин. назад</span>
+            </div>
+            <div class="event-row">
+              <div class="event-left">
+                <img src="icons/star-orange.svg" alt="" width="16" height="16" />
+                <span>Подарил подписку <strong>AnimeGirl</strong></span>
+              </div>
+              <span class="event-time">2 мин. назад</span>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Последние события"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Последние донаты -->
+        <article class="w-card" data-cat="activity" data-title="Последние донаты">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/gift-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Последние донаты</h3>
+                <p>Последние донаты на стриме</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="w-preview donate-box">
+            <div class="avatar-d">D</div>
+            <div>
+              <div class="donate-head">DarkFox отправил 1 000 ₽</div>
+              <div class="donate-msg">Спасибо за стрим! <img src="icons/heart-solid-pink.svg" alt="" width="12" height="12" style="vertical-align:middle;" /></div>
+            </div>
+          </div>
+
+          <div class="w-foot">
+            <button class="info-btn" title="Информация"><img src="icons/info-circle.svg" alt="" width="16" height="16" /></button>
+            <div class="w-btns">
+              <button class="btn-edit"><img src="icons/edit-pencil.svg" alt="" width="13" height="13" /><span>Редактировать</span></button>
+              <button class="btn-add" data-widget="Последние донаты"><span>Добавить</span><span class="plus">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Онлайн зрители -->
+        <article class="w-card compact" data-cat="stats" data-title="Онлайн зрители">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/eye-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Онлайн зрители</h3>
+                <p>Текущее количество зрителей</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="mini-metric">
+            <div class="metric-left">
+              <div class="metric-circle"><img src="icons/eye-white.svg" alt="" width="18" height="18" /></div>
+              <span class="metric-num">1 248</span>
+              <span class="metric-growth">▲ +12%</span>
+            </div>
+            <svg class="sparkline" viewBox="0 0 110 38">
+              <defs>
+                <linearGradient id="sparkRed" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff2644" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff2644" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M2 30 L20 26 L36 28 L52 14 L68 22 L84 12 L108 24 L108 38 L2 38 Z" fill="url(#sparkRed)"/>
+              <path d="M2 30 L20 26 L36 28 L52 14 L68 22 L84 12 L108 24" fill="none" stroke="#ff2644" stroke-width="2"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 8. Часы стрима -->
+        <article class="w-card compact" data-cat="other" data-title="Часы стрима">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/clock-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Часы стрима</h3>
+                <p>Время, проведенное на стриме</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="mini-metric">
+            <div class="metric-left">
+              <div class="metric-circle"><img src="icons/clock-white.svg" alt="" width="18" height="18" /></div>
+              <span class="metric-num" id="streamClock">03:25:17</span>
+            </div>
+            <div class="eq-bars">
+              <span style="height:5px"></span>
+              <span style="height:8px"></span>
+              <span style="height:11px"></span>
+              <span style="height:15px"></span>
+              <span style="height:19px"></span>
+              <span style="height:24px"></span>
+              <span style="height:28px"></span>
+              <span style="height:33px"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Цель по подпискам -->
+        <article class="w-card compact" data-cat="interactive" data-title="Цель по подпискам">
+          <div class="w-head">
+            <div class="w-title-wrap">
+              <img src="icons/user-plus-red.svg" alt="" width="24" height="24" />
+              <div>
+                <h3>Цель по подпискам</h3>
+                <p>Цель по подписчикам</p>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+
+          <div class="mini-sub-goal">
+            <div class="metric-circle purple"><img src="icons/user-plus-pink.svg" alt="" width="18" height="18" /></div>
+            <div class="sub-goal-info">
+              <div class="sub-goal-top">
+                <div><span class="metric-num">245</span> <span class="sub-total">/ 500</span></div>
+                <span class="sub-pct">49%</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" style="width: 49%;"></div></div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Всплывающее уведомление при добавлении виджета -->
+  <div class="toast" id="toastMsg">Виджет добавлен в оверлей</div>
+
+  <script src="widgets.js"></script>
+</body>
+</html>
