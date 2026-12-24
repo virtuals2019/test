@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 25% 95%, #3a1238 0%, #161428 45%, #11101d 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #ffffff;
+  padding: 24px;
+}
+
+.widget-wrapper {
+  width: 100%;
+  max-width: 960px;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 16px 22px;
+}
+
+.liker-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 104px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(38, 36, 66, 0.92), rgba(29, 28, 52, 0.95));
+  border: 1.5px solid rgba(110, 96, 165, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Режим одной или двух рамок карточки */
+.liker-card.single-frame {
+  border: 1.5px solid rgba(110, 96, 165, 0.45);
+}
+
+.liker-card.double-frame {
+  border: 1.5px solid rgba(245, 184, 46, 0.75);
+  box-shadow: 0 0 18px rgba(245, 184, 46, 0.18), inset 0 0 0 3px rgba(20, 19, 38, 0.9), inset 0 0 0 4.5px rgba(245, 184, 46, 0.45);
+}
+
+/* 1 место — золотое свечение */
+.liker-card.rank-1 {
+  border-color: rgba(245, 184, 46, 0.65);
+  box-shadow: 0 0 24px rgba(245, 184, 46, 0.16), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.rank-badge {
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.rank-badge img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.rank-num-pink {
+  color: #e83e8c;
+}
+
+.rank-num-purple {
+  color: #8a5cf5;
+}
+
+.avatar-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #262740;
+  object-fit: cover;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -4px;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+/* Вариант CSS-рамки вокруг аватарки, если PNG не используется */
+.avatar-box.css-ring .avatar-img {
+  width: 68px;
+  height: 68px;
+  border: 3px solid var(--ring-color, #8a5cf5);
+  box-shadow: var(--ring-glow, none);
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.likes-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.likes-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.heart-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.username {
+  font-size: 21px;
+  font-weight: 700;
+  color: #eef1f8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-1 .username {
+  color: #f5c242;
+}
